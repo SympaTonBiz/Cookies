@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMS - Warehouse Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📦</span>
+                    <span class="logo-text">WMS</span>
+                </div>
+                <span class="version">v2.1</span>
+            </div>
+
+            <nav class="nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#commandes" class="nav-item" data-page="commandes">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Commandes</span>
+                </a>
+                <a href="#stock" class="nav-item" data-page="stock">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">Stock</span>
+                </a>
+                <a href="#reservations" class="nav-item" data-page="reservations">
+                    <span class="nav-icon">🔒</span>
+                    <span class="nav-text">Réservations</span>
+                </a>
+                <a href="#produits" class="nav-item" data-page="produits">
+                    <span class="nav-icon">🏷️</span>
+                    <span class="nav-text">Produits</span>
+                </a>
+                <a href="#depots" class="nav-item" data-page="depots">
+                    <span class="nav-icon">🏭</span>
+                    <span class="nav-text">Dépôts</span>
+                </a>
+                <a href="#clients" class="nav-item" data-page="clients">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Clients</span>
+                </a>
+
+                <div class="nav-separator"></div>
+                <div class="nav-section-title">Opérations</div>
+
+                <a href="#mouvements" class="nav-item" data-page="mouvements">
+                    <span class="nav-icon">🔄</span>
+                    <span class="nav-text">Mouvements</span>
+                </a>
+                <a href="#sorties" class="nav-item" data-page="sorties">
+                    <span class="nav-icon">📤</span>
+                    <span class="nav-text">Sorties clients</span>
+                </a>
+                <a href="#receptions" class="nav-item" data-page="receptions">
+                    <span class="nav-icon">📥</span>
+                    <span class="nav-text">Réceptions</span>
+                </a>
+                <a href="#inventaires" class="nav-item" data-page="inventaires">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Inventaires</span>
+                </a>
+                <a href="#retours" class="nav-item" data-page="retours">
+                    <span class="nav-icon">↩️</span>
+                    <span class="nav-text">Retours</span>
+                </a>
+                <a href="#ajustements" class="nav-item" data-page="ajustements">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Ajustements</span>
+                </a>
+
+                <div class="nav-separator"></div>
+                <div class="nav-section-title">Système</div>
+
+                <a href="#historique" class="nav-item" data-page="historique">
+                    <span class="nav-icon">📜</span>
+                    <span class="nav-text">Historique</span>
+                </a>
+                <a href="#journal" class="nav-item" data-page="journal">
+                    <span class="nav-icon">📰</span>
+                    <span class="nav-text">Journal imports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="entreprise">Entreprise</button>
+                    <button class="view-btn" data-view="admin">Admin</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher..." id="globalSearch">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Changer le thème">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <div class="notifications">
+                        <button class="notif-btn">
+                            <span class="notif-icon">🔔</span>
+                            <span class="notif-badge" id="notifBadge">3</span>
+                        </button>
+                    </div>
+                    <div class="user-menu">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content" id="content">
+                <!-- Dynamic content loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Détails</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
